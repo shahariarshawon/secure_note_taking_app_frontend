@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Secure Note Taking App — Frontend
+
+A secure, full-featured note-taking web application built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS 4**.
+
+## Tech Stack
+
+| Tool | Version |
+|------|---------|
+| Next.js | 16.4.6 |
+| React | 19.3.0 |
+| TypeScript | ^5 |
+| Tailwind CSS | 4.3.3 |
+| Package Manager | pnpm 12 |
+
+## Features
+
+- **Authentication** — Register, login, and session management via JWT
+- **Notes** — Create, view, and manage personal secure notes
+- **Admin Panel** — Administrative controls for user management
+- **Posts** — Public posts browsing with dynamic routing
+- **Role-based access** — Protected routes for users and admins
+- **Responsive UI** — Built with Tailwind CSS; includes modals, alerts, pagination, and loading states
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── (auth)/        # Login & Register pages
+│   ├── (dashboard)/   # Dashboard, Notes, Admin, Profile
+│   └── posts/         # Public posts pages
+├── components/
+│   ├── layout/        # Navbar
+│   └── ui/            # Reusable UI components
+├── contexts/          # AuthContext (global auth state)
+├── lib/               # API client & service modules
+└── types/             # Shared TypeScript types
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20+
+- pnpm 12+
+- A running backend at `http://localhost:5000`
+
+### Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copy `.env.example` and fill in your values:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cp .env.example .env.local
+```
 
-## Learn More
+| Variable | Description |
+|----------|-------------|
+| `NEXT_PUBLIC_API_URL` | Backend API base URL (e.g. `http://localhost:5000/api/v1`) |
 
-To learn more about Next.js, take a look at the following resources:
+### Running Locally
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm dev      # Starts on http://localhost:5173
+pnpm build    # Production build
+pnpm start    # Start production server
+pnpm lint     # Run ESLint
+```
